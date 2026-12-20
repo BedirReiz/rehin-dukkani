@@ -55,7 +55,7 @@ function altCiz() {
   a.innerHTML = !S.acik ? `<button class="btn a tam" data-a="ac">Dükkânı aç</button>` : S.mus.length ? `<button class="btn a tam" data-a="cagir" data-v="${S.mus[0].id}">${kacis(S.mus[0].ad)} ile ilgilen${S.mus.length > 1 ? ` (${S.mus.length} kişi bekliyor)` : ''}</button>` : `<div class="akis">${h && h.g === S.gun ? kacis(h.m) : S.env.some(i => i.yer === 'depo') && S.env.filter(i => i.yer === 'vitrin').length < M.vitrinYer() ? 'Depoda satılmayı bekleyen eşyan var. Envanterden vitrine koyabilirsin.' : 'Dükkân sakin. Birazdan yeni bir müşteri gelir.'}</div>${S.dk > 420 ? '<button class="btn tam" data-a="erken">Günü erken kapat</button>' : ''}`;
 }
 function sahneCiz(zor) {
-  const c = $('#sahne'); if (!c) return; const r = $('#ekran').getBoundingClientRect(), o = Math.min(2, devicePixelRatio || 1), W = Math.round(r.width), H = Math.round(r.height); if (W < 10 || H < 10) return;
+  const c = $('#sahne'); if (!c) return; const r = $('#ekran').getBoundingClientRect(), W = Math.round(r.width), H = Math.round(r.height), o = Math.min(2, devicePixelRatio || 1, Math.max(1, Math.sqrt(1.5e6 / Math.max(1, W * H)))); if (W < 10 || H < 10) return;
   const k = [W, H, o, JSON.stringify(S.ust), Object.keys(S.arac).length, Math.floor(S.dk / 60), S.bir.kedi, S.env.filter(i => i.yer === 'vitrin').map(i => i.id).join()].join('|');
   if (k !== sahKey) { sahKey = k; c.width = W * o; c.height = H * o; sahne = A.sahne(W, H, S, M, o); }
   const x = c.getContext('2d'); x.setTransform(o, 0, 0, o, 0, 0); A.canli(x, sahne, S, performance.now() / 1000, hareket()); kisiler(zor);
@@ -236,12 +236,12 @@ M.dinleyici((t, d) => {
 });
 
 /* ---------- Ana döngü ---------- */
-let son = 0, kare = 0, sonKay = 0, acikT = 0;
+let ort = 16, atla = 2, son = 0, kare = 0, sonKay = 0, acikT = 0;
 function dongu(z) {
-  requestAnimationFrame(dongu); if (!basladi || !S || document.hidden) { son = z; return; } const d = Math.min(.1, (z - son) / 1000); son = z; kare++; Z.dongu(false);
-  if (inc) { if (kare % 2 === 0) incCiz(); return; } if ($('#muz')) { if (kare % 2 === 0) yuzCiz(); return; }
+  requestAnimationFrame(dongu); if (!basladi || !S || document.hidden) { son = z; return; } const d = Math.min(.1, (z - son) / 1000); ort += (z - son - ort) * .05; son = z; kare++; atla = ort > 45 ? 6 : ort > 28 ? 3 : 2; Z.dongu(false);
+  if (inc) { if (kare % atla === 0) incCiz(); return; } if ($('#muz')) { if (kare % atla === 0) yuzCiz(); return; }
   const pen = $('#pen') || $('#nadir');
-  if (ek === 'dukkan') { if (!pen && !dur && S.acik && !S.bitti) { const eski = Math.floor(S.dk); M.tick(d / .34 * S.ayar.hiz); if (Math.floor(S.dk) !== eski && S.bekOlay.length) olayBak(); } if (kare % 2 === 0) sahneCiz(); if (kirli) { kirli = false; dukkanKur(); hud(); } else if (z - sonHud > 400) { sonHud = z; hud(); } }
+  if (ek === 'dukkan') { if (!pen && !dur && S.acik && !S.bitti) { const eski = Math.floor(S.dk); M.tick(d / .34 * S.ayar.hiz); if (Math.floor(S.dk) !== eski && S.bekOlay.length) olayBak(); } if (kare % atla === 0) sahneCiz(); if (kirli) { kirli = false; dukkanKur(); hud(); } else if (z - sonHud > 400) { sonHud = z; hud(); } }
   else if (ek === 'acik' && S.acikArt && !S.acikArt.bitti && !pen) { acikT += d; if (acikT > 1.35) { acikT = 0; const l = S.acikArt.log.length + S.acikArt.fiyat; M.acikAdim(); if (S.acikArt.fiyat + S.acikArt.log.length !== l) Z.cal('tik'); if (S.acikArt.bitti) Z.cal('cekic'); const f = document.activeElement; if (f && f.id === 'amax') { const v = f.value; ciz(); const n = $('#amax'); if (n) { n.value = v; n.focus(); } } else ciz(); } }
   if (z - sonKay > 12000) { sonKay = z; kaydet(); }
 }

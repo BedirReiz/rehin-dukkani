@@ -33,4 +33,4 @@ Oyun 12 saniyede bir, gün başında ve oyundan çıkarken kendini kaydeder. Son
 | `testler/` | Testler ve sonuçları |
 | `yap.py` | Tek dosyalık sürümü yeniden üretir |
 
-Bir dosyayı değiştirip yeniden yayımlarsan `sw.js` içindeki sürüm numarasını bir artır (örneğin `rehin-2` yerine `rehin-3`). Yoksa telefon eski sürümü gösterir.
+Bir dosyayı değiştirip yeniden yayımlarsan `sw.js` içindeki sürüm numarasını bir artır (örneğin `rehin-3` yerine `rehin-4`). Yoksa telefon eski sürümü gösterir.

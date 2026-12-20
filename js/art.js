@@ -291,8 +291,13 @@ A.canli = function (cx, sah, S, t, har) {
   l.map((m, i) => i).reverse().forEach(i => { const m = l[i], k = 1 - i * .1, x = W / 2 + (i === 0 ? 0 : (i % 2 ? 1 : -1) * Math.ceil(i / 2) * ara), h = bh * k, w = bw * k, y = sah.ty - h * .93; m._g = Math.min(1, (m._g === undefined ? 0 : m._g) + .05); sak(() => { c.globalAlpha = m._g; c.translate(x - w / 2, y + (1 - m._g) * 14); c.scale(w / 200, h / 230); golge(100, 225, 70, 10, .4); c.drawImage(yuzOnb(m, i, w, har ? t : undefined), 0, 0, 200, 230); }); sah.kisi.push({ id: m.id, x: x - w * .38, y, w: w * .76, h: sah.ty - y, m, cx: x }); });
   c.drawImage(sah.on, 0, 0, W, H);
   /* sıcak ışık ve toz */
-  c.globalCompositeOperation = 'lighter'; const g = .11 + S.ust.isik * .008 + (har ? Math.sin(t * 7) * (S.ust.isik ? .002 : .012) : 0); for (const [x, y] of sah.lamba) el(x, y, H * .8, H * .8, rad(x, y, 2, H * .8, [`rgba(255,196,104,${g * 2.1})`, `rgba(255,170,80,${g * .7})`, 'rgba(255,150,60,0)'])); if (har) for (let i = 0; i < 22; i++) { const x = (i * 97.3 + t * (4 + i % 5)) % W, y = (i * 53.7 + Math.sin(t * .4 + i) * 18 + t * 2) % (H * .8); el(x, y, 1 + i % 2 * .5, 1 + i % 2 * .5, `rgba(255,225,170,${.12 + .12 * Math.sin(t + i)})`); } c.globalCompositeOperation = 'source-over';
-  kut(0, 0, W, H, 0, rad(W / 2, H * .46, H * .3, Math.max(W, H) * .78, ['rgba(0,0,0,0)', `rgba(8,5,2,${.62 - S.ust.isik * .06})`])); if (sah.aks > 0) kut(0, 0, W, H, 0, `rgba(20,18,50,${sah.aks * .16})`); c = eski;
+  if (!sah.isi) { /* ışık ve gölge bir kez, yarım boyda hazırlanır */
+    const yap = f => { const v = document.createElement('canvas'); v.width = Math.ceil(W / 2); v.height = Math.ceil(H / 2); const e = c; c = v.getContext('2d'); c.scale(.5, .5); f(); c = e; return v; }, g = .11 + S.ust.isik * .008;
+    sah.isi = yap(() => { c.globalCompositeOperation = 'lighter'; for (const [x, y] of sah.lamba) el(x, y, H * .8, H * .8, rad(x, y, 2, H * .8, [`rgba(255,196,104,${g * 2.1})`, `rgba(255,170,80,${g * .7})`, 'rgba(255,150,60,0)'])); });
+    sah.gol = yap(() => kut(0, 0, W, H, 0, rad(W / 2, H * .46, H * .3, Math.max(W, H) * .78, ['rgba(0,0,0,0)', `rgba(8,5,2,${.62 - S.ust.isik * .06})`])));
+  }
+  c.globalCompositeOperation = 'lighter'; c.globalAlpha = har && !S.ust.isik ? .94 + Math.sin(t * 7) * .06 : 1; c.drawImage(sah.isi, 0, 0, W, H); c.globalAlpha = 1; if (har) for (let i = 0; i < 22; i++) { const x = (i * 97.3 + t * (4 + i % 5)) % W, y = (i * 53.7 + Math.sin(t * .4 + i) * 18 + t * 2) % (H * .8); el(x, y, 1 + i % 2 * .5, 1 + i % 2 * .5, `rgba(255,225,170,${.12 + .12 * Math.sin(t + i)})`); } c.globalCompositeOperation = 'source-over';
+  c.drawImage(sah.gol, 0, 0, W, H); if (sah.aks > 0) kut(0, 0, W, H, 0, `rgba(20,18,50,${sah.aks * .16})`); c = eski;
 };
 A.sekil = f => { const e = c; return (cx, ...a) => { c = cx; try { f(...a); } finally { c = e; } }; };
 A.yardim = { ton, sey, MET };
